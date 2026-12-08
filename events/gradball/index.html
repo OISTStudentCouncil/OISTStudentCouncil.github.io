@@ -3,85 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grad Ball 2027 - Help us</title>
-<meta name="description" content="Want to help with the OIST Grad Ball? Send the Student Council a message.">
+<title>Graduation Ball 2027 - OIST</title>
+<meta name="description" content="The OIST graduation ball on Friday 19 February 2027. Sign up to help, or donate to the Student Council.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#dde2ec; --card:#f7f8fb; --card-2:#eceff5;
-  --ink:#1d2340; --ink-soft:#4b5272; --rule:#b9c0d3;
-  --plum:#8e2c48; --plum-soft:#f3e3e8;
-  --night:#151a30; --night-ink:#e6e8f2;
-  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
-  --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --surface-sea:#145a66; --deep:#0b2a40; --midnight:#0a1631; --abyss:#050a19;
+  --pearl:#eef2f5; --glow:#86e6df; --vermilion:#b3262e; --cord:#8e1c26;
+  --gold:#c9a75e; --gold-soft:#e3cd94;
+  --ink:#e6edf3; --ink-soft:#aebdcc;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --bg:#050a19; --surface:#0a1631; --surface-2:#0f2140; --line:#22385a; --text:#e6edf3; --muted:#aebdcc;
+  --accent:#86e6df; --accent-soft:#12363f;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --page:#151a30; --card:#1d2340; --card-2:#252c4d; --ink:#e6e8f2; --ink-soft:#a9afc8;
-    --rule:#3a4268; --plum:#e58ba5; --plum-soft:#3a2338; --night:#0f1326; --night-ink:#e6e8f2;
-  }
-}
-:root{--bg:var(--page);--surface:var(--card);--surface-2:var(--card-2);--line:var(--rule);
-  --text:var(--ink);--muted:var(--ink-soft);--accent:var(--plum);--accent-soft:var(--plum-soft)}
-
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);
-  -webkit-font-smoothing:antialiased}
-a{color:var(--plum);text-underline-offset:3px}
-p{margin:0 0 1em}
-:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+p{margin:0}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.hero{padding:56px 20px 40px}
+.sea{position:relative;overflow:hidden;margin:12px 0 24px;border-radius:20px;isolation:isolate;
+  background:
+    radial-gradient(120% 50% at 50% -10%, rgba(134,230,223,.30), transparent 60%),
+    linear-gradient(180deg, var(--surface-sea) 0%, var(--deep) 26%, var(--midnight) 60%, var(--abyss) 100%)}
 
-.ticket{position:relative;max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 190px;
-  background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:4px;
-  box-shadow:0 22px 44px -28px rgba(29,35,64,.45)}
-.ticket-main{padding:40px 36px 34px;position:relative}
-.ticket-main::before{content:"";position:absolute;inset:12px 0 12px 12px;border:1px solid var(--rule);border-right:0;pointer-events:none}
-.event{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink-soft);margin:0 0 8px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,6vw,2.9rem);line-height:1.05;margin:0 0 16px;
-  font-variation-settings:"opsz" 96;text-wrap:balance}
-.ask{max-width:38ch;margin:0;color:var(--ink-soft)}
+.caustic{position:absolute;inset:-20% -20% 40% -20%;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 70%);mask-image:linear-gradient(180deg,#000 10%,transparent 70%)}
+.caustic svg{position:absolute;width:140%;height:140%;left:-20%;top:-20%;will-change:transform}
+.caustic .b{opacity:.6;transform:scale(1.35)}
 
-.stub{position:relative;border-left:2px dashed var(--rule);padding:34px 20px 30px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:18px;text-align:center}
-.stub::before,.stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;
-  background:var(--bg);border:1px solid var(--rule)}
-.stub::before{top:-11px;clip-path:inset(50% 0 0 0)}
-.stub::after{bottom:-11px;clip-path:inset(0 0 50% 0)}
-.admit{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.2;margin:0}
-.admit b{display:block;font-style:normal;font-weight:600;font-size:1.9rem;color:var(--plum)}
-.write{display:inline-block;background:var(--plum);color:var(--card);text-decoration:none;font-weight:500;
-  padding:11px 24px;border-radius:999px;white-space:nowrap}
-.write:hover{filter:brightness(1.08)}
+.torch{position:absolute;left:-260px;top:-260px;width:520px;height:520px;z-index:1;pointer-events:none;opacity:0;
+  transition:opacity .6s;mix-blend-mode:screen;will-change:transform;
+  background:radial-gradient(closest-side,rgba(134,230,223,.13),transparent)}
+.sea:hover .torch{opacity:1}
 
-.after{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:.95rem;text-align:center}
-.after p{margin:0 0 4px}
+.voile{position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none}
+.voile svg{position:absolute;inset:0;width:100%;height:100%}
 
-@media (prefers-reduced-motion:no-preference){
-  .ticket{animation:arrive .9s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes arrive{from{transform:translateY(18px) rotate(-.8deg)}to{transform:none}}
-}
-@media (max-width:560px){
-  .hero{padding:32px 14px 24px}
+.shoal{position:absolute;left:0;right:0;top:0;height:240px;z-index:1;pointer-events:none}
+.hang{position:absolute;top:0;left:var(--x);width:1px;height:calc(var(--y) * .78);transform-origin:50% 0;
+  animation:sway var(--t,9s) ease-in-out var(--d,0s) infinite alternate}
+.hang::before{content:"";position:absolute;left:0;top:0;bottom:10px;width:1px;
+  background:linear-gradient(180deg,rgba(238,242,245,0),rgba(238,242,245,.28))}
+.hang svg{position:absolute;bottom:0;left:50%;width:calc(70px * var(--s,1));height:auto;overflow:visible;
+  transform:translateX(-50%) rotate(var(--r,-8deg)) scaleX(var(--f,1));filter:drop-shadow(0 0 6px rgba(134,230,223,.35))}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+
+.turtle{position:absolute;top:var(--ty,38%);left:-240px;width:200px;z-index:1;pointer-events:none;opacity:.28}
+.turtle svg{width:100%;height:auto;animation:bob 6s ease-in-out infinite alternate}
+.turtle .fl{transform-box:fill-box}
+.turtle .ft{transform-origin:0% 100%}.turtle .fb{transform-origin:0% 0%}
+@keyframes glide{from{translate:0}to{translate:calc(100vw + 280px)}}
+@keyframes bob{from{transform:translateY(-10px) rotate(-2deg)}to{transform:translateY(12px) rotate(2deg)}}
+@keyframes paddleT{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes paddleB{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+
+.motes{position:absolute;inset:0;z-index:1;pointer-events:none}
+.motes i{position:absolute;bottom:-10px;left:var(--x);width:var(--z,3px);height:var(--z,3px);border-radius:50%;opacity:0;
+  background:var(--glow);box-shadow:0 0 8px 2px rgba(134,230,223,.55);animation:rise var(--t,18s) linear var(--d,0s) infinite}
+.motes b{position:absolute;bottom:-20px;left:var(--x);opacity:0;animation:rise var(--t,14s) linear var(--d,0s) infinite}
+.motes b::before{content:"";display:block;width:var(--z,8px);height:var(--z,8px);border-radius:50%;
+  border:1px solid rgba(238,242,245,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),transparent 45%);
+  animation:wobble var(--w,2.6s) ease-in-out infinite alternate}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.8}85%{opacity:.5}100%{transform:translateY(-1100px);opacity:0}}
+@keyframes wobble{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+
+.palace{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none}
+.palace img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 78%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 78%,transparent 100%)}
+
+.lanterns{position:absolute;inset:0 0 auto 0;height:100%;pointer-events:none;z-index:1}
+.lan{position:absolute;top:0;left:var(--x);width:var(--w,50px);transform-origin:50% 0;
+  animation:sway var(--t,8s) ease-in-out var(--d,0s) infinite alternate}
+.lan::before{content:"";display:block;width:2px;height:var(--y,60px);margin:0 auto;background:linear-gradient(#5e1119,#8e1c26)}
+.lan svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 18px rgba(242,200,121,.5))}
+@keyframes flicker{0%,100%{opacity:1}12%{opacity:.86}18%{opacity:1}40%{opacity:.92}70%{opacity:.97}}
+
+.jellies{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.jelly{position:absolute;left:var(--x);top:var(--y);width:var(--w,80px);opacity:var(--o,.9);filter:var(--tint,none);transform-origin:50% 22%}
+.jelly img{width:100%;height:auto}
+@keyframes drift-up{0%,100%{translate:0 0}55%{translate:0 -46px}}
+@keyframes pulse-bell{0%,100%{scale:1 1}18%{scale:1.06 .94}40%{scale:.98 1.03}}
+
+.reef{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.85;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 12%,transparent 26%,transparent 74%,#000 88%,#000);
+          mask-image:linear-gradient(90deg,#000 0,#000 12%,transparent 26%,transparent 74%,#000 88%,#000)}
+.reef img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  -webkit-mask-image:linear-gradient(0deg,#000 70%,transparent);mask-image:linear-gradient(0deg,#000 70%,transparent)}
+@keyframes reef-glow{from{opacity:.75}to{opacity:1}}
+
+.stage{position:relative;min-height:calc(100svh - 36px);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:18px;padding:118px 22px 28px;text-align:center}
+.stage > *{position:relative;z-index:2}
+.invite{font-family:var(--display);font-size:1.02rem;color:var(--gold-soft);margin-bottom:6px}
+h1{position:relative;margin:0;font-family:var(--display);font-weight:500;line-height:1.02;letter-spacing:.06em;
+  font-size:clamp(2.7rem,7.6vw,4.7rem);color:var(--pearl);
+  text-shadow:0 0 30px rgba(134,230,223,.45),0 0 2px rgba(238,242,245,.6)}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .w span{display:inline-block}
+h1::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;color:transparent;text-shadow:none;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,236,186,.95) 50%,transparent 60%) no-repeat;
+  background-size:250% 100%;background-position:150% 0;-webkit-background-clip:text;background-clip:text}
+.date{margin-top:12px;font-size:1rem;color:var(--ink-soft)}
+.date strong{color:var(--pearl);font-weight:500}
+
+.ticket-wrap{perspective:1000px;width:100%;max-width:640px}
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 180px;text-align:left;border-radius:14px;color:var(--pearl);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d;
+  background:
+    radial-gradient(90% 120% at 0% 0%,rgba(134,230,223,.10),transparent 60%),
+    linear-gradient(160deg,#1b1a22,#0a0a10);
+  box-shadow:0 0 0 1px rgba(201,167,94,.55),0 30px 60px -20px rgba(0,0,0,.75),0 0 60px -10px rgba(134,230,223,.2)}
+.ticket::after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,167,94,.35);border-radius:9px;pointer-events:none}
+.sheen{position:absolute;inset:0;border-radius:14px;overflow:hidden;pointer-events:none;z-index:3}
+.sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:0;transform:translateX(-140%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,240,205,.16),transparent)}
+.sheen::after{content:"";position:absolute;inset:0;opacity:var(--hl,0);transition:opacity .3s;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,240,205,.12),transparent 70%)}
+.t-main{position:relative;padding:22px 26px 50px}
+.t-main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;opacity:.55;border-bottom-left-radius:14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23c9a75e' stroke-width='.9'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0'/%3E%3Cpath d='M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom / 40px 20px;
+  -webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+.t-event{margin:0 0 6px;font-family:var(--display);font-size:.95rem;color:var(--gold-soft)}
+.ticket h2{margin:0 0 8px;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.2}
+.t-ask{color:var(--ink-soft);font-size:.98rem;max-width:34ch}
+.stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 16px;
+  text-align:center;border-radius:0 14px 14px 0;
+  background:radial-gradient(120% 80% at 50% 0%,#c0303a,#8e1c26 60%,#5e1119)}
+.stub::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;border-left:2px dashed rgba(227,205,148,.6)}
+.notch{position:absolute;left:-13px;width:26px;height:26px;border-radius:50%;background:#0b1834;
+  box-shadow:inset 0 0 0 1px rgba(201,167,94,.55)}
+.notch.top{top:-13px}.notch.bot{bottom:-13px}
+.admit{font-family:var(--display);font-size:1rem;line-height:1.2;color:var(--gold-soft)}
+.admit b{display:block;margin-top:2px;font-size:1.8rem;font-weight:800;color:var(--pearl);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 24px;border-radius:999px;
+  font:500 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s}
+.btn.pearl{background:var(--pearl);color:#5e1119;font-weight:700;box-shadow:0 8px 24px -8px rgba(0,0,0,.6)}
+.btn.pearl:hover{background:#fff;box-shadow:0 0 22px -2px rgba(227,205,148,.8);transform:translateY(-1px)}
+.alt{max-width:56ch;margin:0 auto;font-size:.86rem;color:var(--ink-soft)}
+.lk{color:var(--glow);text-underline-offset:3px}
+.lk:hover{color:var(--pearl)}
+
+.give{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 20px;width:100%;max-width:640px;
+  padding:10px 20px 10px 10px;text-align:left;border-radius:16px;
+  background:linear-gradient(90deg,rgba(201,167,94,.10),rgba(5,10,25,.55) 45%);box-shadow:inset 0 0 0 1px rgba(201,167,94,.35)}
+.chest{position:relative;width:96px;height:96px}
+.chest::before{content:"";position:absolute;inset:-14%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(227,205,148,.45),transparent);opacity:.5}
+.chest img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.spark{position:absolute;left:50%;top:45%;width:6px;height:6px;margin:-3px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff6dc,#e3cd94 45%,rgba(201,167,94,0) 70%)}
+.give h2{margin:0;font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.2;color:var(--pearl)}
+.give p{font-family:var(--display);font-size:1.12rem;color:var(--pearl);line-height:1.45}
+.btn.gold{background:linear-gradient(180deg,#e3cd94,#c9a75e);color:#2a1a0a;font-weight:700;border:0;
+  box-shadow:0 0 0 1px rgba(255,240,200,.35),0 10px 30px -12px rgba(227,205,148,.8)}
+.btn.gold:hover{box-shadow:0 0 0 1px rgba(255,240,200,.6),0 0 26px -4px rgba(227,205,148,.9);transform:translateY(-1px)}
+.btn.gold[aria-expanded="true"]{background:transparent;color:var(--gold-soft);box-shadow:inset 0 0 0 1px rgba(201,167,94,.6)}
+.bank{grid-column:1 / -1;margin:6px 0 4px 10px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;
+  border-radius:12px;background:rgba(5,10,25,.6);box-shadow:inset 0 0 0 1px rgba(201,167,94,.3);font-size:.96rem}
+.bank[hidden]{display:none}
+.bank dt{color:var(--ink-soft)}
+.bank dd{margin:0;color:var(--pearl)}
+.copy{margin-left:10px;padding:1px 10px;border-radius:999px;border:1px solid rgba(134,230,223,.5);background:none;color:var(--glow);
+  font:500 .8rem/1.6 var(--sans);cursor:pointer}
+.copy:hover{border-color:var(--glow);color:var(--pearl)}
+
+.soon{position:relative;z-index:2;text-align:center;padding:10px 22px 30px;font-family:var(--display);font-size:1.05rem;color:var(--gold-soft);
+  text-shadow:0 0 6px #050a19,0 0 14px #050a19,0 1px 2px #000}
+.waves{position:relative;z-index:2;height:40px;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23c9a75e' stroke-width='1'%3E%3Cpath d='M0 28a28 28 0 0 1 56 0M8 28a20 20 0 0 1 40 0M16 28a12 12 0 0 1 24 0M24 28a4 4 0 0 1 8 0'/%3E%3Cpath d='M-28 14a28 28 0 0 1 56 0M-20 14a20 20 0 0 1 40 0M-12 14a12 12 0 0 1 24 0M28 14a28 28 0 0 1 56 0M36 14a20 20 0 0 1 40 0M44 14a12 12 0 0 1 24 0'/%3E%3C/g%3E%3C/svg%3E") repeat-x center / 56px 28px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.foot{position:relative;z-index:2;text-align:center;padding:8px 22px 30px;font-size:.85rem;color:#7f90a6}
+
+@media (max-width:640px){
+  .sea{margin:0;border-radius:0}
+  .stage{min-height:calc(100svh - 52px);padding:80px 14px 18px;gap:12px}
+  .shoal{height:150px}
+  .hang{height:calc(var(--y) * .5)}
+  .hang svg{width:calc(46px * var(--s,1))}
+  .voile{height:140px}
+  .invite{font-size:.92rem;margin-bottom:2px}
+  .date{margin-top:6px;font-size:.92rem}
   .ticket{grid-template-columns:1fr}
-  .ticket-main{padding:32px 24px 26px}
-  .ticket-main::before{inset:10px 10px 0 10px;border-right:1px solid var(--rule);border-bottom:0}
-  .stub{border-left:0;border-top:2px dashed var(--rule);flex-direction:row;justify-content:space-between;padding:20px 24px;text-align:left}
-  .stub::before,.stub::after{display:none}
-  .admit b{font-size:1.5rem}
+  .t-main{padding:18px 18px 40px}
+  .t-main::after{height:30px}
+  .t-ask{font-size:.92rem}
+  .stub{border-radius:0 0 14px 14px;flex-direction:row;justify-content:space-between;padding:14px 18px;gap:12px}
+  .stub::before{left:16px;right:16px;top:-1px;bottom:auto;border-left:0;border-top:2px dashed rgba(227,205,148,.6)}
+  .notch{top:-13px}
+  .notch.top{left:-13px}.notch.bot{left:auto;right:-13px;bottom:auto}
+  .admit{text-align:left;font-size:.9rem}
+  .admit b{font-size:1.45rem}
+  .alt{font-size:.8rem}
+  .give{grid-template-columns:auto minmax(0,1fr);padding:8px 12px 12px 8px;gap:4px 12px}
+  .chest{width:72px;height:72px;grid-row:span 2}
+  .give .btn{grid-column:2;justify-self:start;min-height:40px;padding:8px 26px;font-size:.95rem}
+  .give p{font-size:.98rem}
+  .bank{margin-left:0;font-size:.9rem;gap:2px 12px}
+  .lan:nth-child(n+3){display:none}
+  .lan{--w:30px}
+  .lan::before{height:calc(var(--y) * .17)}
+  .turtle{width:130px}
+  .jelly.far{display:none}
+  .jelly{--w:58px !important}
+  .jelly.a{display:none}
+  .jelly.b{--x:calc(97% - 58px) !important;--y:236px !important}
 }
-
-footer{max-width:640px;margin:0 auto;padding:26px 20px 40px;font-size:.9rem;color:var(--muted)}
-footer p{margin:0}
-@media print{.ticket{box-shadow:none}.stub::before,.stub::after{display:none}}
-
-:root[data-theme="dark"]{
-    --page:#151a30; --card:#1d2340; --card-2:#252c4d; --ink:#e6e8f2; --ink-soft:#a9afc8;
-    --rule:#3a4268; --plum:#e58ba5; --plum-soft:#3a2338; --night:#0f1326; --night-ink:#e6e8f2;
-  }
+@media (prefers-reduced-motion:no-preference){
+  .caustic .a{animation:drift 38s linear infinite alternate}
+  .caustic .b{animation:drift2 52s linear infinite alternate}
+  .voile svg{animation:billow 14s ease-in-out infinite alternate}
+  .voile svg:nth-of-type(2){animation-duration:19s;animation-delay:-6s}
+  .voile svg:nth-of-type(3){animation-duration:23s;animation-delay:-11s}
+  .lan svg{animation:flicker var(--fl,3.4s) ease-in-out var(--d,0s) infinite}
+  .turtle{animation:glide 54s linear 3s infinite}
+  .turtle .ft{animation:paddleT 3s ease-in-out infinite}
+  .turtle .fb{animation:paddleB 3s ease-in-out infinite}
+  .chest::before{animation:pulse 3.2s ease-in-out infinite alternate}
+  .jelly{animation:drift-up var(--dr,11s) ease-in-out var(--dd,0s) infinite,pulse-bell var(--pp,3.4s) ease-in-out var(--dd,0s) infinite}
+  .reef img{animation:reef-glow 6s ease-in-out infinite alternate}
+  .sheen::before{animation:sweep 7s ease-in-out 2.5s infinite}
+  h1 .w span{animation:surface 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 55ms + 150ms) both}
+  h1::after{animation:gleam 6.5s ease-in-out 2.2s infinite}
+  .invite,.date{animation:fade 1s ease-out .9s both}
+  .ticket-wrap{animation:rise-in 1.1s cubic-bezier(.2,.7,.2,1) 1s both}
+  .give{animation:rise-in 1.1s cubic-bezier(.2,.7,.2,1) 1.25s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .hang,.lan{animation:none}
+  .motes,.turtle,.torch{display:none}
+}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0)}to{transform:translate3d(3%,2%,0)}}
+@keyframes drift2{from{transform:scale(1.35) translate3d(3%,1%,0)}to{transform:scale(1.35) translate3d(-3%,-2%,0)}}
+@keyframes billow{from{transform:translateX(-14px) skewX(-2deg)}to{transform:translateX(14px) skewX(2deg)}}
+@keyframes surface{from{opacity:0;transform:translateY(.5em);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes gleam{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+@keyframes sweep{0%{transform:translateX(-140%) skewX(-18deg)}35%,100%{transform:translateX(400%) skewX(-18deg)}}
+@keyframes pulse{from{opacity:.35;transform:scale(.95)}to{opacity:.8;transform:scale(1.06)}}
+.lite .turtle,.lite .torch{display:none}
+.lite .caustic svg{animation:none}
+@media print{.caustic,.voile,.shoal,.motes,.lanterns,.palace,.turtle,.torch,.jellies,.reef{display:none}.sea{background:#0a1631}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +269,7 @@ footer p{margin:0}
     <button class="theme" type="button" aria-label="Switch between light and dark mode"><span class="theme-label">Dark mode</span></button>
   </div>
 </header>
-<div class="sc-layout sc-wrap"><nav class="side-nav" aria-label="All events" data-built="2026-11-17"><p class="side-nav-title">All events</p><div data-group="upcoming"><p class="side-group" id="events-upcoming">Upcoming</p><ul aria-labelledby="events-upcoming"><li><a class="teaser" href="../gradball/" aria-current="page">Grad Ball 2027<small>Helpers wanted</small></a></li></ul></div><div data-group="ongoing" hidden><p class="side-group" id="events-ongoing">Ongoing</p><ul aria-labelledby="events-ongoing"></ul></div><div data-group="archived"><p class="side-group" id="events-archived">Archived</p><ul aria-labelledby="events-archived"><li data-start="2026-11-03" data-end="2026-11-03"><a href="../sports-fiesta/">Sports Fiesta 2026</a></li></ul></div></nav><script>
+<div class="sc-layout sc-wrap"><nav class="side-nav" aria-label="All events" data-built="2026-12-08"><p class="side-nav-title">All events</p><div data-group="upcoming"><p class="side-group" id="events-upcoming">Upcoming</p><ul aria-labelledby="events-upcoming"><li><a class="teaser" href="../gradball/" aria-current="page">Grad Ball 2027<small>Helpers wanted</small></a></li></ul></div><div data-group="ongoing" hidden><p class="side-group" id="events-ongoing">Ongoing</p><ul aria-labelledby="events-ongoing"></ul></div><div data-group="archived"><p class="side-group" id="events-archived">Archived</p><ul aria-labelledby="events-archived"><li data-start="2026-11-03" data-end="2026-11-03"><a href="../sports-fiesta/">Sports Fiesta 2026</a></li></ul></div></nav><script>
 (function () {
   var nav = document.querySelector(".side-nav[data-built]");
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -117,32 +286,244 @@ footer p{margin:0}
 })();
 </script><div class="sc-main" id="main">
 
-<header class="hero">
-  <article class="ticket" aria-labelledby="ask">
-    <div class="ticket-main">
-      <p class="event">Grad Ball 2027 · Friday 19 February</p>
-      <h1 id="ask">Want to help with Grad Ball?</h1>
-      <p class="ask">We are putting the evening together and would love a hand. Sign up with the short form and tell
-        us how you would like to help.</p>
-    </div>
-    <div class="stub">
-      <p class="admit">Admit one <b>helper</b></p>
-      <a class="write" id="write" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jfvA2Fa7u0SfSsWOdGVlLoAFRPJ7Ua1GmCvkKER_eTxUNkhFUk01OU1XT1owWjU4ODdEWFpZVUtEMCQlQCN0PWcu" target="_blank" rel="noopener">Sign up</a>
-    </div>
-  </article>
-  <div class="after">
-    <p>Rather send an email? Open a message in
-      <a href="https://outlook.office.com/mail/deeplink/compose?to=studentcouncil%40oist.jp&amp;subject=Helping%20with%20Grad%20Ball%202027&amp;body=Hello%20Student%20Council%2C%0A%0AI%27d%20like%20to%20help%20with%20Grad%20Ball%202027.%0A%0AName%3A%20%0AHow%20I%27d%20like%20to%20help%3A%20%0A" target="_blank" rel="noopener">Outlook</a>
-      or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=studentcouncil%40oist.jp&amp;su=Helping%20with%20Grad%20Ball%202027&amp;body=Hello%20Student%20Council%2C%0A%0AI%27d%20like%20to%20help%20with%20Grad%20Ball%202027.%0A%0AName%3A%20%0AHow%20I%27d%20like%20to%20help%3A%20%0A" target="_blank" rel="noopener">Gmail</a>,
-      or write to <a href="mailto:studentcouncil@oist.jp">studentcouncil@oist.jp</a>.</p>
-    <p>Tickets and details will follow on this page.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fa"/><stop offset=".45" stop-color="#b9c4cf"/><stop offset=".55" stop-color="#8d9aa8"/><stop offset="1" stop-color="#dfe6ec"/>
+    </linearGradient>
+    <linearGradient id="goldfish" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e3a6"/><stop offset=".5" stop-color="#c9a75e"/><stop offset="1" stop-color="#e9d293"/>
+    </linearGradient>
+    <symbol id="fish" viewBox="0 0 120 34" overflow="visible">
+      <path d="M4 17C18 6 52 2 86 12l26-9-8 14 8 14-26-9C52 32 18 28 4 17Z"/>
+      <path d="M30 17h50" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/>
+      <circle cx="17" cy="14.5" r="2.2" fill="#0a1631"/>
+    </symbol>
+    <linearGradient id="v1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f5" stop-opacity=".05"/><stop offset=".5" stop-color="#eef2f5" stop-opacity=".32"/><stop offset="1" stop-color="#eef2f5" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="v2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fb7c9" stop-opacity=".3"/><stop offset=".6" stop-color="#5fb7c9" stop-opacity=".12"/><stop offset="1" stop-color="#5fb7c9" stop-opacity=".28"/></linearGradient>
+    <radialGradient id="paper" cx=".5" cy=".45" r=".6">
+      <stop offset="0" stop-color="#fff4d6"/><stop offset=".55" stop-color="#f2c879"/><stop offset="1" stop-color="#c0612f"/>
+    </radialGradient>
+    <symbol id="lantern" viewBox="0 0 60 124">
+      <rect x="18" y="0" width="24" height="8" rx="2" fill="#2a1a12"/>
+      <ellipse cx="30" cy="48" rx="26" ry="40" fill="url(#paper)"/>
+      <g fill="none" stroke="#a5552a" stroke-opacity=".45" stroke-width="1">
+        <path d="M8 26q22 -6 44 0M5 38q25 -5 50 0M4 50q26 -3 52 0M5 62q25 3 50 0M8 74q22 5 44 0"/>
+      </g>
+      <rect x="18" y="86" width="24" height="8" rx="2" fill="#2a1a12"/>
+      <path d="M30 94v8" stroke="#8e1c26" stroke-width="2"/>
+      <circle cx="30" cy="104" r="3.2" fill="#c9a75e"/>
+      <path d="M26 106h8l3 18h-14Z" fill="#8e1c26"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="sea" id="top">
+  <div class="caustic" aria-hidden="true">
+    <svg class="a" viewBox="0 0 600 600" preserveAspectRatio="none">
+      <filter id="cx" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".011 .016" numOctaves="2" seed="7"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 0 0 0 1 0 0 0"/>
+          <feFuncG type="table" tableValues="0 0 0 0 1 0 0 0"/>
+          <feFuncB type="table" tableValues="0 0 0 0 1 0 0 0"/>
+          <feFuncA type="table" tableValues="1 1"/>
+        </feComponentTransfer>
+        <feGaussianBlur stdDeviation="1.2"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .92  0 0 0 0 .9  .9 .9 .9 0 0"/>
+      </filter>
+      <rect width="600" height="600" filter="url(#cx)"/>
+    </svg>
+    <svg class="b" viewBox="0 0 600 600" preserveAspectRatio="none">
+      <filter id="cy" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".008 .013" numOctaves="2" seed="21"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 0 0 1 0 0 0"/>
+          <feFuncG type="table" tableValues="0 0 0 1 0 0 0"/>
+          <feFuncB type="table" tableValues="0 0 0 1 0 0 0"/>
+          <feFuncA type="table" tableValues="1 1"/>
+        </feComponentTransfer>
+        <feGaussianBlur stdDeviation="2"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .7  0 0 0 0 .95  0 0 0 0 1  .8 .8 .8 0 0"/>
+      </filter>
+      <rect width="600" height="600" filter="url(#cy)"/>
+    </svg>
   </div>
-</header>
 
-<footer>
-  <p>Run by the OIST Student Council. Not an official OIST website.</p>
-</footer>
+  <div class="palace" aria-hidden="true"><img src="img/palace.webp" alt="" width="1344" height="756" decoding="async"></div>
+  <div class="reef" aria-hidden="true"><img src="img/corals.webp" alt="" width="1344" height="756" decoding="async"></div>
+  <div class="torch" aria-hidden="true" id="torch"></div>
 
+  <div class="voile" aria-hidden="true">
+    <svg viewBox="0 0 800 260" preserveAspectRatio="none"><path fill="url(#v1)" d="M-40 0H840V40C700 120 560 30 400 70S120 150 -40 60Z"/></svg>
+    <svg viewBox="0 0 800 260" preserveAspectRatio="none"><path fill="url(#v2)" d="M-40 0H840V90C690 30 560 140 380 110S100 40 -40 120Z"/></svg>
+    <svg viewBox="0 0 800 260" preserveAspectRatio="none" opacity=".7"><path fill="url(#v1)" d="M-40 0H840V20C740 70 620 170 470 150S220 80 -40 170Z"/></svg>
+  </div>
+
+  <div class="turtle" aria-hidden="true">
+    <svg viewBox="0 0 200 140" fill="#02121c">
+      <path class="fl ft" d="M118 46C132 16 166 2 180 8 164 22 144 38 130 54Z"/>
+      <path class="fl fb" d="M118 94C132 124 166 138 180 132 164 118 144 102 130 86Z"/>
+      <path class="fl ft" d="M62 52C48 36 32 32 24 37 36 46 48 55 60 62Z" style="animation-delay:-1.5s"/>
+      <path class="fl fb" d="M62 88C48 104 32 108 24 103 36 94 48 85 60 78Z" style="animation-delay:-1.5s"/>
+      <path d="M50 70 34 65v10Z"/>
+      <ellipse cx="100" cy="70" rx="54" ry="38"/>
+      <ellipse cx="164" cy="70" rx="17" ry="11"/>
+    </svg>
+  </div>
+
+  <div class="shoal" aria-hidden="true">
+    <div class="hang" style="--x:6%;--y:150px;--s:.8;--d:-2s;--t:10s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:14%;--y:105px;--s:1;--d:-5s;--sw:1.4s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:21%;--y:175px;--s:.7;--d:-1s;--t:11s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:29%;--y:85px;--s:.9;--d:-7s;--t:8s;--sw:1.9s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:36%;--y:130px;--s:1.1;--d:-3s;--sw:1.2s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#goldfish)"/></svg></div>
+    <div class="hang" style="--x:44%;--y:70px;--s:.75;--d:-9s;--t:12s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:52%;--y:100px;--s:.95;--d:-4s;--sw:1.7s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:59%;--y:66px;--s:.7;--d:-6s;--t:10s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:66%;--y:120px;--s:1;--d:-8s;--t:9s;--sw:1.5s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:73%;--y:82px;--s:.85;--d:-2s;--t:11s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:80%;--y:150px;--s:.75;--d:-10s;--sw:1.8s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+    <div class="hang" style="--x:86%;--y:95px;--s:1.05;--d:-5s;--t:8s;--sw:1.3s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#goldfish)"/></svg></div>
+    <div class="hang" style="--x:93%;--y:130px;--s:.8;--d:-3s;--t:12s"><svg viewBox="0 0 120 34"><use href="#fish" fill="url(#silver)"/></svg></div>
+  </div>
+
+  <div class="lanterns" aria-hidden="true">
+    <div class="lan" style="--x:4%;--y:250px;--t:9s;--d:-2s"><svg viewBox="0 0 60 124"><use href="#lantern"/></svg></div>
+    <div class="lan" style="--x:calc(96% - 50px);--y:300px;--t:11s;--d:-5s;--fl:2.9s"><svg viewBox="0 0 60 124"><use href="#lantern"/></svg></div>
+    <div class="lan" style="--x:11%;--y:400px;--w:36px;--t:10s;--d:-7s;--fl:4.1s"><svg viewBox="0 0 60 124"><use href="#lantern"/></svg></div>
+    <div class="lan" style="--x:calc(89% - 36px);--y:350px;--w:36px;--t:12s;--d:-1s;--fl:3.7s"><svg viewBox="0 0 60 124"><use href="#lantern"/></svg></div>
+  </div>
+
+  <div class="jellies" aria-hidden="true">
+    <div class="jelly a" style="--x:1.5%;--y:470px;--w:84px;--dr:12s;--dd:-3s;--pp:3.6s"></div>
+    <div class="jelly b" style="--x:calc(98% - 96px);--y:400px;--w:96px;--dr:14s;--dd:-8s;--pp:3.1s;--tint:hue-rotate(45deg)"></div>
+    <div class="jelly far" style="--x:13%;--y:150px;--w:44px;--o:.55;--dr:16s;--dd:-5s;--pp:4s"></div>
+  </div>
+
+  <div class="motes" aria-hidden="true" id="motes"></div>
+
+  <div class="stage">
+    <header>
+      <p class="invite">The students of OIST invite you to the</p>
+      <h1 data-text="Graduation Ball"><span class="sr">Graduation Ball</span><span aria-hidden="true"><span class="w"><span style="--i:0">G</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">d</span><span style="--i:4">u</span><span style="--i:5">a</span><span style="--i:6">t</span><span style="--i:7">i</span><span style="--i:8">o</span><span style="--i:9">n</span></span> <span class="w"><span style="--i:11">B</span><span style="--i:12">a</span><span style="--i:13">l</span><span style="--i:14">l</span></span></span></h1>
+      <p class="date"><strong>Friday 19 February 2027</strong>, the evening of the graduation ceremony</p>
+    </header>
+
+    <div class="ticket-wrap" id="help">
+      <article class="ticket" id="ticket" aria-labelledby="help-h">
+        <span class="sheen" aria-hidden="true"></span>
+        <div class="t-main">
+          <p class="t-event">Graduation Ball 2027</p>
+          <h2 id="help-h">Want to help with the graduation ball?</h2>
+          <p class="t-ask">Sign up with the short form and tell us how you would like to help.</p>
+        </div>
+        <div class="stub">
+          <span class="notch top" aria-hidden="true"></span><span class="notch bot" aria-hidden="true"></span>
+          <p class="admit">Admit one <b>helper</b></p>
+          <a class="btn pearl" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jfvA2Fa7u0SfSsWOdGVlLoAFRPJ7Ua1GmCvkKER_eTxUNkhFUk01OU1XT1owWjU4ODdEWFpZVUtEMCQlQCN0PWcu" target="_blank" rel="noopener">Sign up</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="give" id="give" aria-label="Donate">
+      <div class="chest" id="chest" aria-hidden="true"><img src="img/tamatebako.webp" alt="" width="1024" height="1024" decoding="async"></div>
+      <div>
+        <p>Donations help keep the ticket price down for everyone.</p>
+      </div>
+      <button type="button" class="btn gold" id="bankBtn" aria-expanded="false" aria-controls="bank">Donate</button>
+      <dl class="bank" id="bank" hidden>
+        <dt>Bank</dt><dd>Okinawa Bank</dd>
+        <dt>Branch</dt><dd>Onna branch (320)</dd>
+        <dt>Account type</dt><dd>Standard bank account</dd>
+        <dt>Account number</dt><dd><span id="acct">1283318</span><button type="button" class="copy" data-copy="acct">Copy</button></dd>
+        <dt>Account holder</dt><dd>OIST Student Assembly</dd>
+      </dl>
+    </section>
+    <p class="alt">Rather send an email? Open a message in
+      <a class="lk" href="https://outlook.office.com/mail/deeplink/compose?to=studentcouncil%40oist.jp&amp;subject=Helping%20with%20the%20graduation%20ball&amp;body=Hello%20Student%20Council%2C%0A%0AI%27d%20like%20to%20help%20with%20the%20graduation%20ball.%0A%0AName%3A%20%0AHow%20I%27d%20like%20to%20help%3A%20%0A" target="_blank" rel="noopener">Outlook</a>
+      or <a class="lk" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=studentcouncil%40oist.jp&amp;su=Helping%20with%20the%20graduation%20ball&amp;body=Hello%20Student%20Council%2C%0A%0AI%27d%20like%20to%20help%20with%20the%20graduation%20ball.%0A%0AName%3A%20%0AHow%20I%27d%20like%20to%20help%3A%20%0A" target="_blank" rel="noopener">Gmail</a>,
+      or write to <a class="lk" href="mailto:studentcouncil@oist.jp">studentcouncil@oist.jp</a>.</p>
+  </div>
+
+  <div class="waves" aria-hidden="true"></div>
+  <p class="soon">Tickets and details will follow on this page.</p>
+  <footer class="foot">
+    <p>Run by the OIST Student Council. Not an official OIST website.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(pointer: fine)").matches;
+  var lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ||
+             !!(navigator.connection && navigator.connection.saveData);
+  if (lite) document.documentElement.classList.add("lite");
+
+  document.querySelectorAll(".jelly").forEach(function(el){ el.innerHTML = '<img src="img/jellyfish.webp" alt="" width="864" height="1152" decoding="async">'; });
+
+  if (!calm){
+    var box = document.getElementById("motes"), html = "", i, r = Math.random;
+    for (i = 0; i < (lite ? 8 : 18); i++)
+      html += '<i style="--x:' + (r()*100).toFixed(1) + '%;--z:' + (1.5 + r()*2.5).toFixed(1) + 'px;--t:' + (16 + r()*16).toFixed(1) + 's;--d:' + (-r()*30).toFixed(1) + 's"></i>';
+    for (i = 0; i < (lite ? 5 : 12); i++)
+      html += '<b style="--x:' + (r()*100).toFixed(1) + '%;--z:' + (4 + r()*10).toFixed(1) + 'px;--t:' + (11 + r()*10).toFixed(1) + 's;--d:' + (-r()*22).toFixed(1) + 's;--w:' + (1.8 + r()*1.6).toFixed(1) + 's"></b>';
+    box.innerHTML = html;
+  }
+
+  if (!calm && fine && !lite){
+    var sea = document.querySelector(".sea"), torch = document.getElementById("torch");
+    var ticket = document.getElementById("ticket"), sheen = ticket.querySelector(".sheen"), raf = 0, ev;
+    sea.addEventListener("pointermove", function(e){
+      ev = e; if (raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = 0;
+        var s = sea.getBoundingClientRect();
+        torch.style.transform = "translate3d(" + (ev.clientX - s.left) + "px," + (ev.clientY - s.top) + "px,0)";
+        var t = ticket.getBoundingClientRect();
+        var x = (ev.clientX - t.left) / t.width, y = (ev.clientY - t.top) / t.height;
+        var inside = x >= -0.1 && x <= 1.1 && y >= -0.2 && y <= 1.2;
+        ticket.style.setProperty("--ry", inside ? ((x - .5) * 10).toFixed(2) + "deg" : "0deg");
+        ticket.style.setProperty("--rx", inside ? ((.5 - y) * 8).toFixed(2) + "deg" : "0deg");
+        sheen.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        sheen.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        sheen.style.setProperty("--hl", inside ? 1 : 0);
+      });
+    });
+    sea.addEventListener("pointerleave", function(){
+      ticket.style.setProperty("--rx", "0deg"); ticket.style.setProperty("--ry", "0deg"); sheen.style.setProperty("--hl", 0);
+    });
+  }
+
+  var btn = document.getElementById("bankBtn"), bank = document.getElementById("bank"), chest = document.getElementById("chest");
+  btn.addEventListener("click", function(){
+    var open = bank.hidden;
+    bank.hidden = !open;
+    btn.setAttribute("aria-expanded", open);
+    if (open) setTimeout(function(){ bank.scrollIntoView({block:"nearest", behavior: calm ? "auto" : "smooth"}); }, 120);
+    if (open && !calm && chest.animate){
+      for (var k = 0; k < 26; k++){
+        var sp = document.createElement("span"); sp.className = "spark"; chest.appendChild(sp);
+        var a = -Math.PI/2 + (Math.random() - .5) * 2.2, d = 40 + Math.random() * 70, s = .6 + Math.random() * 1.2;
+        sp.animate([
+          {transform:"translate(0,0) scale(" + s + ")", opacity:1},
+          {transform:"translate(" + (Math.cos(a)*d).toFixed(1) + "px," + (Math.sin(a)*d).toFixed(1) + "px) scale(" + (s*.3).toFixed(2) + ")", opacity:0}
+        ], {duration: 900 + Math.random()*700, easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish = (function(n){ return function(){ n.remove(); }; })(sp);
+      }
+    }
+  });
+
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = document.getElementById(b.dataset.copy), txt = el.textContent.trim();
+      function done(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy"; }, 1800); }
+      function sel(){ var rg = document.createRange(); rg.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(rg); }
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, sel); else sel();
+    });
+  });
+})();
+</script>
 </div></div>
 <script src="../../static/theme.js?v=4c67350c"></script>
 <script data-goatcounter="https://oiststudentcouncil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
