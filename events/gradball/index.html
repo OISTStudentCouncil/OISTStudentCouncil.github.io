@@ -26,7 +26,7 @@ img,svg{display:block}
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.sea{position:relative;overflow:hidden;margin:12px 0 24px;border-radius:20px;isolation:isolate;
+.sea{position:relative;overflow:hidden;margin:12px 0 24px;border-radius:20px;isolation:isolate;container-type:inline-size;
   background:
     radial-gradient(120% 50% at 50% -10%, rgba(134,230,223,.30), transparent 60%),
     linear-gradient(180deg, var(--surface-sea) 0%, var(--deep) 26%, var(--midnight) 60%, var(--abyss) 100%)}
@@ -181,8 +181,8 @@ h1::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
 .foot{position:relative;z-index:2;text-align:center;padding:8px 22px 30px;font-size:.85rem;color:#7f90a6}
 
-@media (max-width:640px){
-  .sea{margin:0;border-radius:0}
+@media (max-width:640px){.sea{margin:0;border-radius:0}}
+@container (max-width:640px){
   .stage{min-height:calc(100svh - 52px);padding:80px 14px 18px;gap:12px;justify-content:flex-start}
   .shoal{height:150px}
   .hang{height:calc(var(--y) * .5)}
@@ -256,7 +256,7 @@ h1::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap">
 <link rel="icon" href="../../static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../static/event-frame.css?v=9573d0c3">
+<link rel="stylesheet" href="../../static/event-frame.css?v=c83774e8">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -525,7 +525,7 @@ h1::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;
 })();
 </script>
 </div></div>
-<script src="../../static/theme.js?v=9573d0c3"></script>
+<script src="../../static/theme.js?v=c83774e8"></script>
 <script data-goatcounter="https://oiststudentcouncil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
