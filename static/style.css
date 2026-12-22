@@ -113,6 +113,12 @@ main > section > h2 { margin-bottom: 4px; }
 .prose > h3:first-child, .prose > h4:first-child { margin-top: 12px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1em; }
 .prose li { margin-bottom: 0.4em; }
+.prose details { margin: -0.25em 0 1em; padding: 2px 0 2px 14px; border-left: 2px solid var(--rule); }
+.prose summary { cursor: pointer; width: fit-content; font-size: 0.9375rem; color: var(--muted); }
+.prose summary:hover { color: var(--link); }
+.prose details[open] { border-left-color: var(--red); }
+.prose details[open] > summary { margin-bottom: 8px; color: var(--ink); }
+.prose details > :last-child { margin-bottom: 0; }
 
 .members { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 36px 28px;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
